@@ -1,0 +1,88 @@
+# AquaVie Bénin 💧
+
+**Dashboard d'aide à la décision pour l'accès à l'eau potable et l'assainissement au Bénin**
+
+> Un outil d'analyse de données croisant les résultats de l'Enquête Démographique et de Santé du Bénin (EDSB-V 2017-2018) et les données d'infrastructure de l'Agence Nationale d'Approvisionnement en Eau Potable en Milieu Rural (ANAEP-MR, 2025) pour identifier les priorités d'intervention en eau, hygiène et assainissement (EHA) par département.
+
+---
+
+## 🎯 Contexte et objectif
+
+Au Bénin, <cite>71% de la population consomme de l'eau provenant d'une source améliorée</cite>, mais <cite>le taux de défécation à l'air libre reste élevé à 54%</cite> (EDSB-V 2017-2018). Les disparités entre départements restent fortes, avec des conséquences sanitaires directes (maladies hydriques, diarrhée infantile).
+
+AquaVie Bénin vise à :
+- Croiser les données d'infrastructure (forages, bornes fontaines) avec l'impact sanitaire réel (diarrhée infantile, évacuation des selles)
+- Révéler les écarts entre couverture en infrastructures et résultats sanitaires effectifs
+- Aider à prioriser les interventions EHA (Eau, Hygiène, Assainissement) par département
+
+## 🔍 Principal résultat : le paradoxe Atacora
+
+**L'Atacora dispose du taux de forages le plus élevé du pays (21,99 pour 10 000 habitants) mais affiche pourtant le pire résultat sanitaire du Bénin** :
+- 20,2% des enfants de moins de 5 ans ont eu la diarrhée dans les 2 semaines précédant l'enquête (le taux le plus élevé du pays)
+- Seulement 6,8% des matières fécales des enfants sont évacuées de manière appropriée (le taux le plus bas du pays)
+
+**Ce paradoxe démontre que la présence d'infrastructures ne suffit pas** : leur fonctionnalité réelle, leur entretien, et les pratiques d'hygiène associées sont tout aussi déterminants. Le taux de panne national des ouvrages hydrauliques ruraux est de 26,8% (ANAEP-MR, déc. 2024).
+
+**Classement par score d'impact sanitaire (le plus élevé = le plus critique) :**
+
+| Rang | Département | Score sanitaire | Diarrhée infantile | Évacuation appropriée |
+|---|---|---|---|---|
+| 1 | Atacora | 82,0 | 20,2% | 6,8% |
+| 2 | Donga | 64,9 | 14,1% | 19,5% |
+| 3 | Plateau | 59,5 | 14,1% | 30,3% |
+
+## 📊 Indicateurs utilisés
+
+| Indicateur | Source |
+|---|---|
+| Prévalence de la diarrhée infantile par département | EDSB-V, Tableau 9.8 |
+| Évacuation des selles des enfants par département | EDSB-V, Tableau 9.13 |
+| Nombre de forages (FPM) par département | ANAEP-MR, rapport semestriel janvier-juin 2025 |
+| Nombre de bornes fontaines par département | ANAEP-MR, rapport semestriel janvier-juin 2025 |
+| Nombre de réservoirs par département | ANAEP-MR, rapport semestriel janvier-juin 2025 |
+| Population par département | INSTAD, RGPH4 2013 (projection 2025) |
+
+## 🗂️ Structure du dépôt
+
+```
+aquavie-benin/
+├── data/
+│   └── aquavie_base_complete.csv
+├── images/
+│   ├── aquavie_1_impact_sanitaire.png
+│   ├── aquavie_2_diarrhee_evacuation.png
+│   ├── aquavie_3_infrastructure_fpm.png
+│   └── aquavie_4_paradoxe.png
+├── notebooks/
+│   └── aquavie_extraction_analyse.ipynb
+└── README.md
+```
+
+## 🛠️ Méthodologie
+
+1. **Extraction EDSB-V** — Parsing du rapport PDF officiel via `pdfplumber`, validation croisée avec le texte source
+2. **Extraction ANAEP-MR** — Lecture du rapport semestriel officiel (juin 2025)
+3. **Projection démographique** — Population 2013 (RGPH4) projetée à 2025 avec le taux de croissance national moyen (~2,95%/an) ; méthode simplifiée à documenter comme limite
+4. **Calcul de ratios** — Forages et bornes fontaines rapportés à la population (pour 10 000 habitants)
+5. **Score sanitaire composite** — Combinaison pondérée de la prévalence de diarrhée et du taux d'évacuation inappropriée des selles
+
+## ⚠️ Limites et prochaines étapes
+
+- **Population par département** : faute de résultats détaillés du RGPH5 (recensement en cours), la population 2025 est une **projection estimée** à partir du taux de croissance national, et non un chiffre officiel départemental. Les taux de croissance réels varient probablement selon l'exode rural et l'urbanisation propres à chaque département.
+- **Le département du Littoral** (100% urbain, géré par la SONEB) n'est pas couvert par les données ANAEP-MR, qui concernent uniquement le milieu rural — d'où les valeurs manquantes pour ce département sur les indicateurs d'infrastructure.
+- **Le taux de desserte par commune** (Annexe 3 du rapport ANAEP-MR) existe mais est présenté sous forme de graphiques visuels non extractibles automatiquement ; une lecture manuelle ou une reconnaissance d'image serait nécessaire pour l'intégrer.
+- Prochaine piste : obtenir les données de qualité de l'eau (contrôles bactériologiques ANCQ) par département pour affiner l'analyse au-delà du seul accès quantitatif.
+
+## 👤 Auteur
+
+**Malick Okassé**
+Consultant en Data Analytics & IA — Fondateur d'Africa Intelligence Studio (AIS)
+Bénin 🇧🇯
+
+## 📄 Licence
+
+Ce projet est mis à disposition à des fins de recherche, de plaidoyer et d'aide à la décision publique. Les données sources (EDSB-V, ANAEP-MR, INSTAD) sont la propriété de leurs institutions respectives.
+
+---
+
+*Projet présenté dans le cadre d'IndabaX Bénin 2026.*
